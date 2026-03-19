@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faisal Hayat Haans | Aspiring Lawyer & Shariah Consultant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --primary-color: #0d1b2a; /* Deep Navy */
+            --secondary-color: #1b263b; /* Lighter Navy */
+            --accent-color: #d4af37; /* Gold */
+            --text-main: #333333;
+            --text-light: #e0e1dd;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav h2 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 5%;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        header h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        header p {
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .date {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        ul.custom-list {
+            list-style: none;
+        }
+
+        ul.custom-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul.custom-list li::before {
+            content: '⚖';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Tags for Skills */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-grid h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            nav ul { display: none; } /* Simplified for mobile */
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>Faisal Hayat Haans</h2>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="about">
+        <h1>FAISAL HAYAT HAANS</h1>
+        <h3>Aspiring Lawyer & Shariah Consultant</h3>
+        <p>Pursuing LLB from International Islamic University Islamabad with rigorous training in contemporary law and Dars-e-Nizami. Passionate about bridging the gap between Islamic jurisprudence and modern legal frameworks, with a distinct aim to develop robust expertise in Humanitarian and International Law.</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+    </header>
+
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h4>Bukhari & Dab Law Firm</h4>
+                <strong>Legal Intern</strong>
+                <span class="date">June 2025 – Present</span>
+                <ul class="custom-list">
+                    <li>Handling Civil and Family Matters including Advisory Services</li>
+                    <li>Working on Intellectual Property Rights and Legal Protection Services</li>
+                    <li>Navigating International Law and Cross-Border Legal Affairs</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>ALC Law Firm</h4>
+                <strong>Legal Intern</strong>
+                <span class="date">Jan 2025 – June 2025</span>
+                <ul class="custom-list">
+                    <li>Assisted extensively in legal research and comprehensive case preparation</li>
+                    <li>Observed court proceedings and practical legal operations firsthand</li>
+                    <li>Focused on specialized Civil and Family matters</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background-color: white;">
+        <h2 class="section-title">Education & Academic Background</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h4>Bachelor of Laws (LLB)</h4>
+                <p>International Islamic University Islamabad (IIUI)</p>
+            </div>
+            <div class="card">
+                <h4>Shariah Studies</h4>
+                <p>Al-Burhan / Shariah Academy</p>
+            </div>
+            <div class="card">
+                <h4>Islamic Banking</h4>
+                <p>Al-Dirayah Academy</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="grid-2">
+            <div>
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Legal & Consulting Skills</h3>
+                <div class="tags">
+                    <span class="tag">Legal Research</span>
+                    <span class="tag">Legal Writing</span>
+                    <span class="tag">Case Law Analysis</span>
+                    <span class="tag">Statutory Interpretation</span>
+                    <span class="tag">Legal Drafting</span>
+                    <span class="tag">Advocacy & Argumentation</span>
+                    <span class="tag">Islamic Jurisprudence</span>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem 0; color: var(--primary-color);">Languages</h3>
+                <div class="tags">
+                    <span class="tag" style="background-color: var(--accent-color); color: var(--primary-color); font-weight: bold;">Urdu (Native)</span>
+                    <span class="tag">English (Working Proficiency)</span>
+                    <span class="tag">Arabic (Basic)</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Achievements</h3>
+                <ul class="custom-list" style="margin-bottom: 2rem;">
+                    <li>Winner of National-Level Debate Competitions</li>
+                    <li>Organized Educational Seminars and Workshops</li>
+                    <li>Active participant in Law and Shariah Academic Discussions</li>
+                </ul>
+
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Areas of Interest</h3>
+                <ul class="custom-list">
+                    <li>Human Rights & Family Matters</li>
+                    <li>Public Speaking & Community Development</li>
+                    <li>Social Awareness, Education & Student Mentoring</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="contact-info">
+                <h4>Contact Information</h4>
+                <p><i class="fas fa-map-marker-alt"></i> G-11, Islamabad, Pakistan</p>
+                <p><i class="fas fa-phone"></i> +92 326 9409636</p>
+                <p><i class="fas fa-envelope"></i> faisalhhaans@gmail.com</p>
+                <p><i class="fas fa-globe"></i> advfaisalhayat.vercel.app</p>
+            </div>
+            
+            <div>
+                <h4>Professional References</h4>
+                <p style="color: var(--text-light); margin-bottom: 0.5rem;">Available upon request. Affiliated with:</p>
+                <ul style="list-style: none; color: white;">
+                    <li><i class="fas fa-check-circle" style="color: var(--accent-color); margin-right: 8px;"></i>Supreme Court of Pakistan</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--accent-color); margin-right: 8px;"></i>Shafiq Ur Rahman Dab</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--accent-color); margin-right: 8px;"></i>Bukhari & Dab Law Firm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Faisal Hayat Haans. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
